@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Query
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from db import make_engine
@@ -30,17 +30,9 @@ async def integrity_handler(request, exc):
     return JSONResponse(status_code=409, content={'detail':messages.get(code,'Database integrity constraint failed.'),
                                                  'constraint':name})
 
-@app.get('/', response_class=HTMLResponse, include_in_schema=False)
+@app.get('/', include_in_schema=False)
 def home():
-    return '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Conference Manager</title>
-    <style>body{font:18px/1.6 system-ui;max-width:760px;margin:8vh auto;padding:24px;color:#142d45}a{color:#155db1}h1{line-height:1.2}li{margin:12px 0}code{background:#edf2f6;padding:3px}</style>
-    <h1>Conference &amp; Paper Review Manager</h1><p>Research conferences, papers, reviews and presentation sessions.</p>
-    <p><a href="/docs">Open the interactive administrative interface</a></p>
-    <ul><li>Users: manage author and reviewer profiles and their labels.</li>
-    <li>Papers: manage authors, keywords, versions and session assignments.</li>
-    <li>Reviews and sessions: create, inspect, replace and delete records.</li></ul>
-    <p>Expand an operation and select <strong>Try it out</strong>. GET an existing record before editing it. PUT requires the full resource. IDs are assigned automatically.</p>
-    <p>Supporting data: <a href="/reference">conferences, tracks and reviewer pools</a>.<br>Schedule: <a href="/schedule">accepted papers with sessions</a>.</p></html>'''
+    return RedirectResponse('/docs')
 
 @app.get('/health', tags=['System'])
 def health():

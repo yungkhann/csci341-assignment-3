@@ -6,12 +6,12 @@ This implements the supplied Research Conference and Paper Review Management Sys
 using PostgreSQL, Python, SQLAlchemy Core with parameterized `text()` statements,
 and FastAPI's interactive API documentation as the administrative web interface.
 
-**Status:** Parts 1 and 2 and the Part 3 CRUD application are implemented and
-tested. The database is hosted on Neon PostgreSQL, and the application has been run
-against it locally. Public hosting of the web service, the final video/accessible
-Drive link and team-registration verification remain outstanding. `links.txt`
-identifies missing links honestly. Do not submit this ZIP as fully complete until
-those external requirements are finished.
+**Status:** Parts 1, 2 and 3 are implemented and tested. The application is deployed
+at https://csci341-assignment-3.onrender.com (Render web service, Neon PostgreSQL);
+the first request after an idle period can take up to a minute while the free
+instance wakes up. The final video/accessible Drive link and team-registration
+verification remain outstanding. `links.txt` identifies missing links honestly. Do
+not submit this ZIP as fully complete until those external requirements are finished.
 
 ## Software and installation
 
@@ -218,17 +218,16 @@ not be reached. HTTP endpoints, OpenAPI generation, and CRUD were exercised dire
 
 ## Deployment and final submission
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the Neon database, web service
-hosting and Docker launch steps. Set DATABASE_URL to the pooled Neon URL as a hosting
-secret; do not expose it in links.txt or the video. Use the running public
-application for the final recording.
-The existing Sites runtime cannot host this Python/psycopg server directly, so no
-unrelated JavaScript/SQLite deployment is substituted.
+The application is deployed on Render at https://csci341-assignment-3.onrender.com
+and uses the Neon database. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the
+Render settings, the Neon database and Docker launch steps. DATABASE_URL is set to
+the pooled Neon URL as a hosting secret; do not expose it in links.txt or the video.
+Use the running public application for the final recording.
 
 Before submitting Assignment-3_Yertayev.zip:
 
-1. Deploy the FastAPI service with DATABASE_URL set to the Neon database, and keep both
-   available during grading. Check Neon Free plan usage so the database is not suspended.
+1. Keep the Render service and the Neon database available during grading. Check Neon
+   Free plan usage so the database is not suspended.
 2. Record the walkthrough, upload it to Google Drive, enable access for the instructor/TAs,
    and test the link from another account.
 3. Replace outstanding entries in links.txt and update the executive summary's completion status.

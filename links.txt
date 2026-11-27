@@ -1,5 +1,6 @@
-Application URL: NOT YET DEPLOYED - a hosting account/connection is required.
-Local preview only: http://127.0.0.1:8003/docs (not externally accessible).
+Application URL: https://csci341-assignment-3.onrender.com
+Administrative interface: https://csci341-assignment-3.onrender.com/docs
+Note: the app uses free hosting that sleeps when idle; the first request after a pause can take up to a minute while it wakes up.
 Video URL: NOT YET RECORDED/UPLOADED - see docs/VIDEO_SCRIPT.md.
 Demo credentials: Not required; this fictional-data academic demo has no authentication.
 Team registration: Not verified. Individual member: Ualikhan Yertayev, 202313606.

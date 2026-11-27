@@ -1,11 +1,17 @@
-# Deploy the Python application with Neon PostgreSQL
+# Deployment: Render web service with Neon PostgreSQL
 
-**Status:** The database is hosted on Neon: project `conference-paper-review`
-(PostgreSQL 18, AWS eu-central-1, Free plan), branch `production`. Its schema and
-seed were loaded once on 2026-11-27, and the application was run locally against
-it through a full create/update/delete cycle. The web service itself is not yet
-publicly hosted. A temporary localhost URL or tunnel is not a completed persistent
-hosting deployment. No hosting purchase has been made.
+**Status:** Deployed at https://csci341-assignment-3.onrender.com (interactive
+interface at `/docs`). The web service runs on a free Render instance built from this
+directory's Dockerfile. The database is hosted on Neon: project
+`conference-paper-review` (PostgreSQL 18, AWS eu-central-1, Free plan), branch
+`production`. Its schema and seed were loaded once on 2026-11-27.
+
+On 2026-11-27 the live URL passed `/health`, `/docs`, the supporting lists and the
+30-request `demo.py` run: create, read, update and delete for users, sessions,
+papers and reviews, with self-review and invalid-session-assignment rejections. A
+user created through the live application was read back directly from Neon and then
+deleted, confirming that the data is stored in Neon rather than in the web container.
+No hosting purchase has been made.
 
 ## Neon database
 
@@ -94,17 +100,26 @@ usage in the Neon Console before and during the grading period.
 7. Put the exact verified URL into links.txt. There is no authentication, as permitted
    by the assignment, so demo credentials should read `Not required`.
 
-## Railway configuration
+## Render configuration (current deployment)
 
-Railway hosts only the web service; the database stays on Neon, so no Railway
-PostgreSQL service is needed. Create a project with one application service from
-this directory; the included Dockerfile and `railway.json` configure the build and
-the `/health` check. Set the application's `DATABASE_URL` variable to the pooled
-Neon URL and generate an application domain. Exact dashboard labels can vary; the
-provider's Dockerfile guide is the reference:
-https://docs.railway.com/guides/dockerfiles
+The service was created in the Render Dashboard with **New > Web Service** from a
+GitHub repository containing this directory:
 
-If using another host, use the same Docker image, `DATABASE_URL`, `PORT` and health
+- Language: **Docker** (Render does not select it automatically). The Dockerfile is
+  at the repository root.
+- Branch: `main`. Pushing to it starts a new deploy.
+- Instance type: Free. Frankfurt is the closest region to the Neon database.
+- Environment variable: `DATABASE_URL` set to the pooled Neon URL.
+- Health check path: `/health`.
+
+Render sets `PORT=10000`, which the Dockerfile passes to uvicorn. Free instances have
+no shell; none is needed, because the database was initialized from a local machine.
+A free instance spins down after 15 minutes without traffic, and the next request
+waits about a minute while it starts. The 750 free instance hours per month cover one
+service running continuously. Reference: https://render.com/docs/free
+
+`railway.json` remains for an alternative Railway deployment and is not used by
+Render. On any host, use the same Docker image, `DATABASE_URL`, `PORT` and health
 path. The web service is stateless; all mutable assignment data resides in Neon.
 
 ## Run locally against Neon
