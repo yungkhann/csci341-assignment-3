@@ -820,12 +820,12 @@ Bound parameters: {"paper_id": 1}
   {
     "version_no": 3,
     "file_location": "papers/1/v3.pdf",
-    "uploaded_at": "2026-09-29 12:00:00+05:00"
+    "uploaded_at": "2026-09-29 07:00:00+00:00"
   },
   {
     "version_no": 1,
     "file_location": "papers/1/v1.pdf",
-    "uploaded_at": "2026-09-20 00:00:00+05:00"
+    "uploaded_at": "2026-09-19 19:00:00+00:00"
   }
 ]
 Result rows: 2

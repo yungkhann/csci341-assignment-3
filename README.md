@@ -1,26 +1,27 @@
 # CSCI 341 Assignment 3 - Conference and Paper Review Manager
 
-**Ualikhan Yertayev | Student ID 202313606**
+**Ualikhan Yertayev | Student ID 202313606 | Individual submission**
 
-This implements the supplied Research Conference and Paper Review Management System
-using PostgreSQL, Python, SQLAlchemy Core with parameterized `text()` statements,
-and FastAPI's interactive API documentation as the administrative web interface.
+This project implements the Research Conference and Paper Review Management System
+from Assignment 1. It uses PostgreSQL, Python, SQLAlchemy Core with parameterized
+`text()` statements, and FastAPI. FastAPI's interactive documentation page (`/docs`)
+is the administrative web interface.
 
-**Status:** Parts 1, 2 and 3 are implemented and tested. The application is deployed
-at https://csci341-assignment-3.onrender.com (Render web service, Neon PostgreSQL);
-the first request after an idle period can take up to a minute while the free
-instance wakes up. The final video/accessible Drive link and team-registration
-verification remain outstanding. `links.txt` identifies missing links honestly. Do
-not submit this ZIP as fully complete until those external requirements are finished.
+- Deployed application: https://csci341-assignment-3.onrender.com (interface at `/docs`)
+- Hosting: Render web service (free plan) with a Neon PostgreSQL database. The first
+  request after an idle period can take up to a minute while the service starts.
+- The video and application links are in `links.txt`.
 
-## Software and installation
+## Software versions
 
-Tested on Python 3.14.6, PostgreSQL 14.19, SQLAlchemy 2.1.9, FastAPI 0.165.0,
-psycopg 3.3.9, uvicorn 0.54.0 and python-dotenv 1.2.4. Runtime versions are pinned
-in requirements.txt. The API demonstration was also run against Neon PostgreSQL
-18.7. PostgreSQL 16 is the container configuration. No SQLite substitute is used.
+Tested with Python 3.14.6, PostgreSQL 14.19, SQLAlchemy 2.1.9, FastAPI 0.165.0,
+psycopg 3.3.9, uvicorn 0.54.0 and python-dotenv 1.2.4. The runtime versions are
+pinned in `requirements.txt`. The deployed database runs Neon PostgreSQL 18.7, and
+the Docker setup uses PostgreSQL 16.
 
-From this project's directory, using an existing PostgreSQL server:
+## Run the application locally
+
+With an existing PostgreSQL server:
 
 ```bash
 python3 -m venv .venv
@@ -32,121 +33,98 @@ python manage.py
 uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
-Use a dedicated assignment database. Substitute your own account in DATABASE_URL;
-URL-encode special password characters. `postgres://` and `postgresql://` hosting
-URLs are also accepted and normalized to the psycopg SQLAlchemy dialect. Retain
-provider-required TLS options, for example `?sslmode=require`.
+`manage.py` creates the tables, constraints and view, inserts the seed data and
+prints the row count of every table. It stops with an error if the tables already
+exist. URL-encode special characters in the password. `postgres://` and
+`postgresql://` URLs also work and are converted to the psycopg driver. `db.py` also
+reads `DATABASE_URL` from a `.env.local` or `.env` file in the project folder; a
+value exported in the shell takes precedence.
 
-### Using the Neon database
+Open http://localhost:8000/docs, expand an endpoint, click **Try it out**, enter the
+JSON body and click **Execute**. Example bodies are in `docs/examples/`.
 
-The hosted database is a Neon project linked to this directory. With access to that
-project and the Neon CLI (`npm i -g neon@latest`), replace the last three commands
-above with:
+- `/reference` lists the read-only supporting data: conferences, hosts, tracks,
+  reviewer pools and research/expertise labels.
+- `/schedule` reads the `accepted_paper_schedule` view.
+- `/health` checks the database connection.
+- There is no login.
 
-```bash
-neon login
-neon env pull
-uvicorn app:app --host 0.0.0.0 --port 8000
-```
+PUT replaces the whole resource, including the author/reviewer profiles of a user and
+the authors, keywords and versions of a paper. To edit a record, GET it, remove its
+ID field (and `current_version_no` for papers), change the values and send it with
+PUT. A missing record returns 404, a validation or business-rule error returns 422,
+and a database constraint error (duplicate value, or a record that is still
+referenced) returns 409. Each request runs in a single transaction, so a failed
+request changes nothing.
 
-`neon env pull` writes the Neon connection strings to `.env.local`, which `db.py`
-loads automatically. The application uses the pooled `DATABASE_URL`; `manage.py`
-and `run_part2.py` use the direct endpoint for table creation. A `DATABASE_URL`
-exported in the shell takes precedence over `.env.local`. The Neon database is
-already initialized, so do not run `manage.py` against it. `.neon`, `neon.ts` and
-`package.json` are Neon CLI configuration only; the application does not use
-Node.js. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for details.
-
-Open http://localhost:8000/ and follow the interactive interface link `/docs`.
-Expand an endpoint, click **Try it out**, supply JSON, and click **Execute**.
-`/reference` supplies supporting IDs; `/schedule` reads the database view.
-`/health` checks an actual database connection. There are no demo credentials.
-
-GET a single existing resource to inspect its nested values. For PUT, remove its
-read-only identity field and, for papers, `current_version_no`. PUT replaces the
-whole resource and child collections, so include every intended author, keyword
-and version. API request schemas and sample bodies are available in `/docs` and
-`docs/examples/`. Existing referenced records cannot be deleted until their
-references are removed; the API reports this as HTTP 409. Missing resources return
-404; input/business-rule violations return 422. Related changes are atomic.
-
-## Alternative: Docker with persistent PostgreSQL
+### Docker alternative
 
 ```bash
 docker compose up -d --build
 docker compose exec web python manage.py
 ```
 
-Open http://localhost:8000/docs. Database data is stored in the named
-`conference_data` volume and persists across container restarts. If port 5432 is
-already used, change only the host-side port mapping in compose.yaml.
-A fresh web container never resets or seeds the database automatically.
+Open http://localhost:8000/docs. The data is kept in the `conference_data` volume and
+survives container restarts. Starting the web container never resets or seeds the
+database. If port 5432 is already in use, change the host port in `compose.yaml`.
 
-## Recreate the seed and run Part 2
+## Part 2: run the SQL operations
 
 ```bash
 python run_part2.py --reset > evidence/part2-output.txt
 ```
 
-This explicitly rebuilds the assignment tables in DATABASE_URL, creates all
-constraints and the view, inserts the seed, displays every table's row count,
-then runs tasks 3.1 through 8. Task labels, SQL, bound parameter values, results,
-and mutation before/after snapshots appear in the transcript. Each demonstration
-has its own transaction and rolls back, so the next runs on the original seed.
-Task 8 executes CREATE OR REPLACE VIEW before querying it and rolls back that
-independent demonstration. The seed's view remains available.
+This rebuilds the tables (Task 1), inserts the seed and prints each table's row count
+(Task 2), then runs Tasks 3.1 to 8. For every task the output shows the task number,
+the SQL, the bound parameters and the result. Updates and deletions also show the
+rows before and after. Each task runs in its own transaction and is rolled back, so
+every task starts from the original seed. Task 8 runs `CREATE OR REPLACE VIEW` and
+then queries the view. The SQL and parameter values are in `queries.py`.
 
-`python manage.py --reset` restores the original seed without running queries.
-Both reset commands delete existing assignment records; never point them at an
-unrelated/shared database. Without --reset, initialization requires an empty
-assignment database and fails if these tables already exist. This avoids silently
-mixing fresh seed rows with an altered dataset.
+`--reset` drops the assignment tables first, so only run it on a dedicated database.
 
-`.env.local` is loaded automatically, so in this directory both reset commands
-target the Neon production database unless `DATABASE_URL` is exported to another
-database. Run them against a local database or a Neon development branch
-(`neon checkout dev --create`), as described in docs/DEPLOYMENT.md.
+## Restore the initial dataset
 
-For the required plain SQL export, restore into an **empty** database:
+Rebuild from the source scripts:
+
+```bash
+python manage.py --reset
+```
+
+Or restore the plain SQL export into an **empty** database:
 
 ```bash
 createdb conference_restored
 psql -v ON_ERROR_STOP=1 -d conference_restored -f database.sql
 ```
 
-Then set DATABASE_URL to conference_restored and start the application directly;
-do not run manage.py on the already-restored database. `database.sql` is an actual
-`pg_dump --no-owner --no-privileges` export containing schema, seed rows, sequences,
-constraints, indexes and accepted_paper_schedule. To regenerate it from a pristine
-seed, use the PostgreSQL native connection URL rather than the SQLAlchemy driver
-URL:
+Then set `DATABASE_URL` to `conference_restored` and start the application. Do not
+run `manage.py` on a restored database. `database.sql` was created with
+`pg_dump --no-owner --no-privileges` (pg_dump 14.19) and contains the schema, seed
+rows, sequences, constraints, indexes and the `accepted_paper_schedule` view. To
+create it again from a freshly seeded database, use a plain `postgresql://` URL,
+not the SQLAlchemy one:
 
 ```bash
 pg_dump --no-owner --no-privileges --dbname='postgresql://USER:PASSWORD@HOST/DB' > database.sql
 ```
 
-For Neon, use `DATABASE_URL_UNPOOLED` from `.env.local`, since `pg_dump` and
-`psql` restores need a direct connection. Neon runs PostgreSQL 18, and `pg_dump`
-refuses to dump a server newer than itself, so a PostgreSQL 18 or newer client is
-required.
-
-Source scripts are also supplied under sql/: schema.sql, seed.sql, view.sql. The
-Python initialization executes schema, view and seed scripts via SQLAlchemy.
-No triggers are required or installed.
+The source scripts are in `sql/`: `schema.sql`, `view.sql` and `seed.sql`. No
+triggers are used.
 
 ## Sample data and query parameters
 
-12 users, 6 authors, 8 reviewers, 3 conferences, 5 tracks, 6 sessions, 12 papers,
-14 versions and 15 completed reviews are included. Other counts appear in the
-Part 2 transcript. Authors 1-4 are author-only; 5-6 have both roles; 7-12 are
-reviewer-only. Reviewer 12 has zero reviews. Paper 1 has version numbers 1 and 3.
+The seed has 12 users, 6 authors, 8 reviewers, 3 conferences, 5 tracks, 6 sessions,
+12 papers, 14 versions and 15 completed reviews. The other row counts are in the
+Part 2 output. Users 1-4 are authors only, 5-6 have both roles and 7-12 are reviewers
+only. Reviewer 12 has no reviews. Paper 1 has versions 1 and 3.
 
 | Task | Bound parameters / intended result                                                      |
 | ---- | --------------------------------------------------------------------------------------- |
 | 3.1  | email=arman.armanov@example.com, phone=+77773414141; one user                           |
 | 3.2  | city=Astana; conferences 1 and 3 gain 7 days, conference 2 gains 3                      |
 | 4.1  | status=withdrawn, email=amina.aminova@example.com; papers 5 and 9 plus their children   |
-| 4.2  | city=Astana; empty sessions 4 and 6; retain Almaty's empty session 5                    |
+| 4.2  | city=Astana; empty sessions 4 and 6 deleted; Almaty's empty session 5 kept              |
 | 5.1  | status=accepted; papers 1, 2, 7, 12, one row per paper                                  |
 | 5.2  | phrase=%machine learning%; papers 1, 3, 5, 11 with varied letter case                   |
 | 5.3  | paper_id=1; versions 3, then 1                                                          |
@@ -156,92 +134,186 @@ reviewer-only. Reviewer 12 has zero reviews. Paper 1 has version numbers 1 and 3
 | 6.3  | All conferences; conference 3 has zero papers and NULL review average                   |
 | 6.4  | All 8 reviewers in denominator; counts 4,3,3,2,1,1,1,0; mean 1.875; IDs 5,6,7,8 qualify |
 | 7    | Acceptance rates: conference 1 = 75.00%, conference 2 = 50.00%, conference 3 = NULL     |
-| 8    | Assigned accepted papers in sort order: 1,12,7; unscheduled accepted paper 2 omitted    |
+| 8    | Scheduled accepted papers in sort order: 1, 12, 7; accepted paper 2 has no session      |
 
-6.1 uses distinct counts after joining authorship. 6.3 counts distinct papers but
-averages actual review rows, so multi-review papers do not inflate paper counts.
-6.4 builds counts from every reviewer using LEFT JOIN, including zero-review users.
-Task 7's denominator contains only accepted and rejected papers and uses NULLIF
-to handle no decisions. Filtering, joining, aggregation and sorting happen in SQL.
+Notes on the aggregate queries:
 
-## Integrity and design documentation
+- 6.1 uses `COUNT(DISTINCT ...)` because joining the authors repeats paper rows.
+- 6.3 counts distinct papers but averages over review rows, so a paper with several
+  reviews is counted once while each of its reviews counts in the average.
+- 6.4 counts reviews per reviewer with a LEFT JOIN, so reviewers with zero reviews are
+  part of the average.
+- In Task 7 the denominator counts only accepted and rejected papers, and `NULLIF`
+  returns NULL when a conference has neither.
 
-[docs/SCHEMA.md](docs/SCHEMA.md) states every primary key, reference, additional
-unique key, nullability rule, required value check, optional business rule,
-deletion action, and material mapping change from the earlier EER/UML diagrams.
+All filtering, joins, aggregation and sorting are done in SQL.
 
-The required application checks are implemented in service.py and shared by all
-create/update routes. Self-review checks cover review creation/replacement and
-paper-author changes. Scheduling checks cover paper status, track, assigned session,
-and session-conference changes. Invalid edits are rejected, preserving prior values.
-Composite foreign keys also enforce coordinator/chair membership in reviewer pools.
-No advanced concurrency handling is claimed or required.
+## Schema and keys
 
-## Verification and demonstration
+Table and column names are the lower-case names from Appendix A. Generated IDs use
+`INTEGER GENERATED BY DEFAULT AS IDENTITY`; the seed inserts explicit IDs and then
+resets the sequences. Dates use DATE, session times TIME, upload times TIMESTAMPTZ,
+flags BOOLEAN, scores/experience/positions/version numbers INTEGER, and text values
+TEXT. Every column is NOT NULL except author.orcid, paper.session_id,
+paper_version.change_note and review.confidential_comments.
 
-Install development dependencies and use a **disposable** PostgreSQL database:
+| Relation | Primary key | Foreign keys / additional keys |
+| --- | --- | --- |
+| app_user | user_id | email UNIQUE |
+| author | author_id | author_id -> app_user.user_id |
+| author_research_area | (author_id, area_label) | author_id -> author.author_id |
+| reviewer | reviewer_id | reviewer_id -> app_user.user_id |
+| reviewer_expertise | (reviewer_id, area_label) | reviewer_id -> reviewer.reviewer_id |
+| conference | conference_id | No additional unique key: acronyms can repeat across editions |
+| conference_host | (conference_id, host_name) | conference_id -> conference.conference_id |
+| conference_reviewer | (conference_id, reviewer_id) | conference_id -> conference; reviewer_id -> reviewer |
+| track | track_id | conference_id -> conference; coordinator_id -> reviewer; (conference_id, coordinator_id) -> conference_reviewer |
+| conference_session | session_id | conference_id -> conference; chair_id -> reviewer; (conference_id, chair_id) -> conference_reviewer |
+| paper | paper_id | track_id -> track; session_id -> conference_session |
+| paper_keyword | (paper_id, keyword) | paper_id -> paper |
+| paper_author | (paper_id, author_id) | paper_id -> paper; author_id -> author; UNIQUE (paper_id, author_position) |
+| paper_version | (paper_id, version_no) | paper_id -> paper |
+| review | review_id | paper_id -> paper; reviewer_id -> reviewer; UNIQUE (paper_id, reviewer_id) |
+
+Where only a table is named, the foreign key references its primary key. The partial
+unique index `one_corresponding_author` also allows at most one row per paper_id with
+is_corresponding = true.
+
+## Database constraints and required checks
+
+CHECK constraints enforce the five paper statuses, integer scores from 1 to 5,
+accept/reject recommendations, positive author positions and version numbers,
+nonnegative reviewing experience, conference end_date >= start_date, and session
+end_time > start_time. Required values are NOT NULL, including review comments,
+score, recommendation and submission date. Email, author position within a paper,
+and one review per reviewer and paper are unique in the database.
+
+The two required application checks are in `service.py` and run on every create and
+update:
+
+- **Self-review:** a review is rejected if its reviewer is an author of the paper. This
+  is checked when a review is created or replaced and when a paper's authors are
+  replaced.
+- **Session assignment:** a paper in a session must be accepted, and its track and
+  session must belong to the same conference. This is checked when a paper is created
+  or updated (including status, track and session changes). Changing a session's
+  conference is rejected if it would make any of its assigned papers invalid.
+
+Conferences and tracks are read-only in the web application, so their conference
+cannot change there. A rejected change returns an error and leaves the old data in
+place.
+
+## Optional business rules and assumptions
+
+- Every user is an author, a reviewer or both: enforced when a user is created or
+  updated. Removing a role that is still in use is blocked by foreign keys.
+- Authors have at least one research area and reviewers at least one expertise label:
+  enforced on user create/update. Duplicate or blank labels are rejected.
+- Every paper has at least one author, keyword and version: enforced on paper
+  create/update.
+- Exactly one corresponding author per paper: enforced by the application. The partial
+  unique index also stops a second corresponding author in direct SQL.
+- Track coordinators and session chairs belong to the conference's reviewer pool:
+  enforced by composite foreign keys, in addition to their foreign keys to reviewer.
+- Every conference has at least one host, track and pool reviewer: true in the seed
+  data but not enforced, because conferences cannot be edited through the web app.
+- A session date must fall within its conference's dates: enforced on session
+  create/update.
+- Version numbers may have gaps. The current version is the highest version_no and is
+  computed when needed. The acceptance rate is also computed, not stored.
+- Reviews may stay on a paper that is later withdrawn. Only completed reviews are
+  stored; there is no draft status or review-assignment table.
+- Author positions must be distinct positive integers but need not be consecutive.
+  ORCIDs, conference acronyms, track names and room labels do not have to be unique.
+- Submission and review deadlines are stored as dates only. Late submissions, review
+  assignment, expertise matching, deadline order and overlapping sessions are not
+  restricted, since Assignment 1 does not require it.
+- The web application stores emails in lower case. The database UNIQUE constraint is
+  case-sensitive, so the lower-casing is what prevents two emails that differ only in
+  case.
+- There is no login and no real file upload; neither is required. file_location
+  stores a path, and the seed's PDF files do not actually exist.
+- No triggers are used. The cross-table checks are done in the application, as the
+  assignment allows, and are not protected against concurrent edits.
+
+## Deletion actions
+
+Deleting a paper cascades to its authorship, keyword, version and review rows, since
+they have no meaning without the paper. Deleting a user cascades to their author and
+reviewer profiles and labels, but if the user is referenced by an authorship, review,
+reviewer pool, track or session, the deletion is rejected. An unused user can be
+deleted. Removing a role that is in use is rejected the same way.
+
+Deleting a conference cascades only to its hosts and reviewer pool rows; a conference
+that still has tracks or sessions cannot be deleted. No cascade removes users or
+reviewers. The other foreign keys use the default NO ACTION, so a referenced track,
+session, author or reviewer cannot be deleted while it is in use. To delete a session
+that has papers, unassign its papers first. The two DELETE tasks in Part 2 rely on
+these actions, and foreign keys are never disabled.
+
+## Changes from the Assignment 1 diagrams
+
+The total, overlapping USER specialization becomes AUTHOR and REVIEWER tables that
+share the user's primary key. Multivalued attributes become separate child tables
+rather than independent label entities. The position and corresponding-author
+attributes of AUTHORED_BY move to PAPER_AUTHOR. The weak entity PaperVersion keeps
+the key (paper_id, version_no), and the optional session relationship becomes the
+nullable PAPER.session_id. Attribute names follow Appendix A. In my UML diagram the
+review score was Real; it is now INTEGER 1-5 because Assignment 3 requires that. I
+also added the composite reviewer-pool foreign keys and the partial unique index on
+the corresponding author. They add integrity checks without changing the model.
+
+## Tests and evidence
+
+The tests drop and rebuild the assignment tables, so run them only on a disposable
+database:
 
 ```bash
 pip install -r requirements-dev.txt
+export DATABASE_URL='postgresql+psycopg://YOUR_USER:YOUR_PASSWORD@localhost:5432/conference_test'
 export ASSIGNMENT_TEST_DATABASE=1
 python -m pytest -q
 ```
 
-Tests rebuild assignment tables. Never run them against production. Because
-`.env.local` is loaded automatically, first export `DATABASE_URL` for a disposable
-local database or run `neon checkout dev --create`; otherwise the tests rebuild the
-Neon production data. They assert
-exact query results, both update branches, both required deletions and cascades,
-CRUD for all four resources, role/child workflows, self-review prevention in both
-directions, scheduling changes, rejected referenced deletion, database constraints,
-and rollback after a nested FK failure. `evidence/test-results.txt` records the run.
+The 34 tests check the exact query results, both update branches, both deletions and
+their cascades, CRUD for users, papers, reviews and sessions, self-review rejection in
+both directions, the session assignment checks, rejected deletion of referenced
+records, the database constraints, and rollback when a nested insert fails.
 
-With the API running and the seed present:
+With the API running on a freshly seeded database, `python demo.py --url
+http://localhost:8000` sends real HTTP requests that create, read, update and delete
+a user, session, paper and review, and triggers the expected rejections. It deletes
+the records it created at the end.
 
-```bash
-python demo.py --url http://localhost:8000
-```
+Saved results:
 
-This makes real HTTP requests demonstrating every CRUD operation and key failures,
-saves requests/responses to `evidence/api-demo.json`, and cleans up its temporary
-records. It preserves seeded values; generated ID sequences may advance. Reset
-before recording a repeatable presentation. `docs/VIDEO_SCRIPT.md` provides an
-ordered walkthrough under ten minutes. The video itself must be uploaded to Drive,
-not included in the Moodle ZIP.
+- `evidence/part2-output.txt`: output of `run_part2.py` (Tasks 1 to 8).
+- `evidence/test-results.txt`: the pytest run (34 passed).
+- `evidence/api-demo-output.txt` and `evidence/api-demo.json`: the 30 HTTP requests
+  made by `demo.py` and their responses.
+- `evidence/restore-results.txt`: `database.sql` restored into a second empty
+  database, followed by the query and CRUD checks run against it.
 
-The ZIP export was also restored into a second empty PostgreSQL database. The
-extracted source passed its query assertions and all four CRUD workflows without
-reseeding; `evidence/restore-results.txt` and `evidence/VERIFICATION.md` record this.
+## Deployment
 
-Browser visual verification was unavailable because the browser access host could
-not be reached. HTTP endpoints, OpenAPI generation, and CRUD were exercised directly.
-
-## Deployment and final submission
-
-The application is deployed on Render at https://csci341-assignment-3.onrender.com
-and uses the Neon database. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the
-Render settings, the Neon database and Docker launch steps. DATABASE_URL is set to
-the pooled Neon URL as a hosting secret; do not expose it in links.txt or the video.
-Use the running public application for the final recording.
-
-Before submitting Assignment-3_Yertayev.zip:
-
-1. Keep the Render service and the Neon database available during grading. Check Neon
-   Free plan usage so the database is not suspended.
-2. Record the walkthrough, upload it to Google Drive, enable access for the instructor/TAs,
-   and test the link from another account.
-3. Replace outstanding entries in links.txt and update the executive summary's completion status.
-4. Verify individual team registration. The assignment specified November 15 for registration;
-   no registration was submitted or verified by this project.
-5. Restore database.sql into an empty database, install dependencies, rerun queries and check the app.
-6. Leave `.env.local`, `.neon`, `node_modules` and `.venv` out of the ZIP;
-   `.env.local` contains the database password.
-7. Submit the ZIP with only the actual individual member's surname.
+The application runs on Render, built from the `Dockerfile`, with `DATABASE_URL` set
+as a secret to the pooled Neon connection string. The Neon database was initialized
+once with `manage.py` and is not reset when the web service restarts. Setup details
+are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). `neon.ts`, `package.json` and
+`package-lock.json` are configuration files for the Neon command-line tool; the
+application itself does not use Node.js.
 
 ## Documentation references
 
-Course sources are listed in docs/SCHEMA.md. Implementation API references:
+The model comes from Assignment 1 and my EER/UML diagrams. Lecture 6 (SQL DDL parts 1
+and 2) covers the keys, foreign keys, CHECK, NOT NULL and deletion actions. Lecture 8
+(Complex SQL part 1) covers GROUP BY, HAVING, subqueries and views, which are used in
+the Part 2 aggregates, the nested reviewer-count query and the view. Lecture 9 (FDs
+and normalization part 1) is the basis for keeping values atomic and moving
+multivalued attributes into separate tables.
+
+Library documentation used:
 [SQLAlchemy transactions and connections](https://docs.sqlalchemy.org/en/20/core/connections.html),
 [FastAPI request bodies](https://fastapi.tiangolo.com/tutorial/body/),
-[PostgreSQL constraints](https://www.postgresql.org/docs/14/ddl-constraints.html), and
+[PostgreSQL constraints](https://www.postgresql.org/docs/14/ddl-constraints.html) and
 [Neon connection pooling](https://neon.com/docs/connect/connection-pooling).

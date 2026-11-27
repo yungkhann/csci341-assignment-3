@@ -1,6 +1,7 @@
 Application URL: https://csci341-assignment-3.onrender.com
 Administrative interface: https://csci341-assignment-3.onrender.com/docs
-Note: the app uses free hosting that sleeps when idle; the first request after a pause can take up to a minute while it wakes up.
-Video URL: NOT YET RECORDED/UPLOADED - see docs/VIDEO_SCRIPT.md.
-Demo credentials: Not required; this fictional-data academic demo has no authentication.
-Team registration: Not verified. Individual member: Ualikhan Yertayev, 202313606.
+Note: the app runs on free hosting that sleeps when idle, so the first request after a pause can take up to a minute.
+Video URL: https://drive.google.com/file/d/1PEhkAbk9yqktk5oUtQ9ys6_j9vuKFH7g/view?usp=sharing
+Video access: open to anyone signed in with an NU Google account.
+Demo credentials: not needed; the app has no login.
+Team registration: completed. Individual member: Ualikhan Yertayev, 202313606.
