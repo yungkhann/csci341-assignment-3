@@ -1,0 +1,10 @@
+.env
+.env.local
+.neon
+node_modules
+.venv
+.git
+__pycache__
+**/__pycache__
+.pytest_cache
+*.pyc

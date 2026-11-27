@@ -1,0 +1,1114 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "request": null,
+    "status": 200,
+    "response": {
+      "status": "ok",
+      "database": "postgresql"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reference",
+    "request": null,
+    "status": 200,
+    "response": {
+      "conference": [
+        {
+          "conference_id": 1,
+          "name": "Central Asian Database Conference",
+          "acronym": "CADC26",
+          "description": "Research on data management",
+          "city": "Astana",
+          "country": "Kazakhstan",
+          "start_date": "2026-12-10",
+          "end_date": "2026-12-12",
+          "submission_deadline": "2026-10-01",
+          "review_deadline": "2026-11-20"
+        },
+        {
+          "conference_id": 2,
+          "name": "Applied Computing Symposium",
+          "acronym": "ACS26",
+          "description": "Applied computing research",
+          "city": "Almaty",
+          "country": "Kazakhstan",
+          "start_date": "2026-12-15",
+          "end_date": "2026-12-16",
+          "submission_deadline": "2026-10-05",
+          "review_deadline": "2026-11-22"
+        },
+        {
+          "conference_id": 3,
+          "name": "Future Data Forum",
+          "acronym": "FDF27",
+          "description": "Upcoming edition with no papers",
+          "city": "Astana",
+          "country": "Kazakhstan",
+          "start_date": "2027-03-10",
+          "end_date": "2027-03-11",
+          "submission_deadline": "2027-01-15",
+          "review_deadline": "2027-02-15"
+        }
+      ],
+      "conference_host": [
+        {
+          "conference_id": 1,
+          "host_name": "Astana IT University"
+        },
+        {
+          "conference_id": 1,
+          "host_name": "Nazarbayev University"
+        },
+        {
+          "conference_id": 2,
+          "host_name": "Al-Farabi University"
+        },
+        {
+          "conference_id": 3,
+          "host_name": "Nazarbayev University"
+        }
+      ],
+      "track": [
+        {
+          "track_id": 1,
+          "conference_id": 1,
+          "name": "Data Management",
+          "description": "Relational and distributed data",
+          "research_area": "Databases",
+          "coordinator_id": 7
+        },
+        {
+          "track_id": 2,
+          "conference_id": 1,
+          "name": "Intelligent Data",
+          "description": "Learning over data",
+          "research_area": "Artificial Intelligence",
+          "coordinator_id": 5
+        },
+        {
+          "track_id": 3,
+          "conference_id": 2,
+          "name": "Computing Systems",
+          "description": "Systems and networks",
+          "research_area": "Systems",
+          "coordinator_id": 6
+        },
+        {
+          "track_id": 4,
+          "conference_id": 2,
+          "name": "Emerging Topics",
+          "description": "Empty track in a populated conference",
+          "research_area": "Systems",
+          "coordinator_id": 11
+        },
+        {
+          "track_id": 5,
+          "conference_id": 3,
+          "name": "Future Databases",
+          "description": "Track in a conference without papers",
+          "research_area": "Databases",
+          "coordinator_id": 7
+        }
+      ],
+      "conference_reviewer": [
+        {
+          "conference_id": 1,
+          "reviewer_id": 5
+        },
+        {
+          "conference_id": 1,
+          "reviewer_id": 6
+        },
+        {
+          "conference_id": 1,
+          "reviewer_id": 7
+        },
+        {
+          "conference_id": 1,
+          "reviewer_id": 8
+        },
+        {
+          "conference_id": 1,
+          "reviewer_id": 9
+        },
+        {
+          "conference_id": 1,
+          "reviewer_id": 10
+        },
+        {
+          "conference_id": 1,
+          "reviewer_id": 11
+        },
+        {
+          "conference_id": 1,
+          "reviewer_id": 12
+        },
+        {
+          "conference_id": 2,
+          "reviewer_id": 5
+        },
+        {
+          "conference_id": 2,
+          "reviewer_id": 6
+        },
+        {
+          "conference_id": 2,
+          "reviewer_id": 7
+        },
+        {
+          "conference_id": 2,
+          "reviewer_id": 8
+        },
+        {
+          "conference_id": 2,
+          "reviewer_id": 11
+        },
+        {
+          "conference_id": 3,
+          "reviewer_id": 7
+        },
+        {
+          "conference_id": 3,
+          "reviewer_id": 12
+        }
+      ],
+      "author": [
+        {
+          "author_id": 1,
+          "orcid": null
+        },
+        {
+          "author_id": 2,
+          "orcid": "0000-0002-0000-0002"
+        },
+        {
+          "author_id": 3,
+          "orcid": null
+        },
+        {
+          "author_id": 4,
+          "orcid": null
+        },
+        {
+          "author_id": 5,
+          "orcid": null
+        },
+        {
+          "author_id": 6,
+          "orcid": null
+        }
+      ],
+      "author_research_area": [
+        {
+          "author_id": 1,
+          "area_label": "Databases"
+        },
+        {
+          "author_id": 1,
+          "area_label": "Machine Learning"
+        },
+        {
+          "author_id": 2,
+          "area_label": "Databases"
+        },
+        {
+          "author_id": 3,
+          "area_label": "Artificial Intelligence"
+        },
+        {
+          "author_id": 4,
+          "area_label": "Networks"
+        },
+        {
+          "author_id": 5,
+          "area_label": "Databases"
+        },
+        {
+          "author_id": 6,
+          "area_label": "Systems"
+        }
+      ],
+      "reviewer": [
+        {
+          "reviewer_id": 5,
+          "years_experience": 5
+        },
+        {
+          "reviewer_id": 6,
+          "years_experience": 3
+        },
+        {
+          "reviewer_id": 7,
+          "years_experience": 8
+        },
+        {
+          "reviewer_id": 8,
+          "years_experience": 4
+        },
+        {
+          "reviewer_id": 9,
+          "years_experience": 2
+        },
+        {
+          "reviewer_id": 10,
+          "years_experience": 6
+        },
+        {
+          "reviewer_id": 11,
+          "years_experience": 1
+        },
+        {
+          "reviewer_id": 12,
+          "years_experience": 0
+        }
+      ],
+      "reviewer_expertise": [
+        {
+          "reviewer_id": 5,
+          "area_label": "Databases"
+        },
+        {
+          "reviewer_id": 5,
+          "area_label": "Machine Learning"
+        },
+        {
+          "reviewer_id": 6,
+          "area_label": "Databases"
+        },
+        {
+          "reviewer_id": 7,
+          "area_label": "Databases"
+        },
+        {
+          "reviewer_id": 7,
+          "area_label": "Systems"
+        },
+        {
+          "reviewer_id": 8,
+          "area_label": "Networks"
+        },
+        {
+          "reviewer_id": 9,
+          "area_label": "Databases"
+        },
+        {
+          "reviewer_id": 10,
+          "area_label": "Artificial Intelligence"
+        },
+        {
+          "reviewer_id": 11,
+          "area_label": "Systems"
+        },
+        {
+          "reviewer_id": 12,
+          "area_label": "Databases"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/users",
+    "request": {
+      "given_name": "Demo",
+      "surname": "Presenter",
+      "email": "demo.presenter@example.com",
+      "affiliation": "Nazarbayev University",
+      "country": "Kazakhstan",
+      "phone_number": "+77773414141",
+      "author": {
+        "orcid": null,
+        "research_areas": [
+          "Databases"
+        ]
+      },
+      "reviewer": {
+        "years_experience": 3,
+        "expertise": [
+          "Databases"
+        ]
+      }
+    },
+    "status": 201,
+    "response": {
+      "user_id": 13,
+      "given_name": "Demo",
+      "surname": "Presenter",
+      "email": "demo.presenter@example.com",
+      "affiliation": "Nazarbayev University",
+      "country": "Kazakhstan",
+      "phone_number": "+77001234567",
+      "author": {
+        "orcid": null,
+        "research_areas": [
+          "Databases"
+        ]
+      },
+      "reviewer": {
+        "years_experience": 3,
+        "expertise": [
+          "Databases"
+        ]
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/users/13",
+    "request": null,
+    "status": 200,
+    "response": {
+      "user_id": 13,
+      "given_name": "Demo",
+      "surname": "Presenter",
+      "email": "demo.presenter@example.com",
+      "affiliation": "Nazarbayev University",
+      "country": "Kazakhstan",
+      "phone_number": "+77001234567",
+      "author": {
+        "orcid": null,
+        "research_areas": [
+          "Databases"
+        ]
+      },
+      "reviewer": {
+        "years_experience": 3,
+        "expertise": [
+          "Databases"
+        ]
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/users/13",
+    "request": {
+      "given_name": "Demo",
+      "surname": "Presenter",
+      "email": "demo.presenter@example.com",
+      "affiliation": "Nazarbayev University",
+      "country": "Kazakhstan",
+      "phone_number": "+77773414141",
+      "author": {
+        "orcid": null,
+        "research_areas": [
+          "Databases"
+        ]
+      },
+      "reviewer": {
+        "years_experience": 3,
+        "expertise": [
+          "Databases"
+        ]
+      }
+    },
+    "status": 200,
+    "response": {
+      "user_id": 13,
+      "given_name": "Demo",
+      "surname": "Presenter",
+      "email": "demo.presenter@example.com",
+      "affiliation": "Nazarbayev University",
+      "country": "Kazakhstan",
+      "phone_number": "+77773414141",
+      "author": {
+        "orcid": null,
+        "research_areas": [
+          "Databases"
+        ]
+      },
+      "reviewer": {
+        "years_experience": 3,
+        "expertise": [
+          "Databases"
+        ]
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions",
+    "request": {
+      "conference_id": 1,
+      "title": "Demonstration Session",
+      "session_date": "2026-12-10",
+      "start_time": "15:00:00",
+      "end_time": "16:00:00",
+      "room_label": "Updated demo room",
+      "chair_id": 7
+    },
+    "status": 201,
+    "response": {
+      "session_id": 7,
+      "conference_id": 1,
+      "title": "Demonstration Session",
+      "session_date": "2026-12-10",
+      "start_time": "15:00:00",
+      "end_time": "16:00:00",
+      "room_label": "Demo room",
+      "chair_id": 7
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/7",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": 7,
+      "conference_id": 1,
+      "title": "Demonstration Session",
+      "session_date": "2026-12-10",
+      "start_time": "15:00:00",
+      "end_time": "16:00:00",
+      "room_label": "Demo room",
+      "chair_id": 7
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/sessions/7",
+    "request": {
+      "conference_id": 1,
+      "title": "Demonstration Session",
+      "session_date": "2026-12-10",
+      "start_time": "15:00:00",
+      "end_time": "16:00:00",
+      "room_label": "Updated demo room",
+      "chair_id": 7
+    },
+    "status": 200,
+    "response": {
+      "session_id": 7,
+      "conference_id": 1,
+      "title": "Demonstration Session",
+      "session_date": "2026-12-10",
+      "start_time": "15:00:00",
+      "end_time": "16:00:00",
+      "room_label": "Updated demo room",
+      "chair_id": 7
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/papers",
+    "request": {
+      "track_id": 1,
+      "title": "Revised Demonstration Paper",
+      "abstract": "A machine learning demo.",
+      "submission_date": "2026-09-30",
+      "status": "accepted",
+      "session_id": 7,
+      "authors": [
+        {
+          "author_id": 13,
+          "author_position": 1,
+          "is_corresponding": true
+        }
+      ],
+      "keywords": [
+        "Databases",
+        "machine learning"
+      ],
+      "versions": [
+        {
+          "version_no": 1,
+          "file_location": "papers/demo/v1.pdf",
+          "uploaded_at": "2026-09-30T12:00:00+05:00",
+          "change_note": null
+        },
+        {
+          "version_no": 3,
+          "file_location": "papers/demo/v3.pdf",
+          "uploaded_at": "2026-11-20T12:00:00+05:00",
+          "change_note": "Updated evaluation"
+        }
+      ]
+    },
+    "status": 201,
+    "response": {
+      "paper_id": 13,
+      "track_id": 1,
+      "title": "Demonstration Paper",
+      "abstract": "A machine learning demo.",
+      "submission_date": "2026-09-30",
+      "status": "accepted",
+      "session_id": 7,
+      "authors": [
+        {
+          "author_id": 13,
+          "author_position": 1,
+          "is_corresponding": true
+        }
+      ],
+      "keywords": [
+        "Databases",
+        "machine learning"
+      ],
+      "versions": [
+        {
+          "version_no": 1,
+          "file_location": "papers/demo/v1.pdf",
+          "uploaded_at": "2026-09-30T12:00:00+05:00",
+          "change_note": null
+        }
+      ],
+      "current_version_no": 1
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/papers/13",
+    "request": null,
+    "status": 200,
+    "response": {
+      "paper_id": 13,
+      "track_id": 1,
+      "title": "Demonstration Paper",
+      "abstract": "A machine learning demo.",
+      "submission_date": "2026-09-30",
+      "status": "accepted",
+      "session_id": 7,
+      "authors": [
+        {
+          "author_id": 13,
+          "author_position": 1,
+          "is_corresponding": true
+        }
+      ],
+      "keywords": [
+        "Databases",
+        "machine learning"
+      ],
+      "versions": [
+        {
+          "version_no": 1,
+          "file_location": "papers/demo/v1.pdf",
+          "uploaded_at": "2026-09-30T12:00:00+05:00",
+          "change_note": null
+        }
+      ],
+      "current_version_no": 1
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/papers/13",
+    "request": {
+      "track_id": 1,
+      "title": "Revised Demonstration Paper",
+      "abstract": "A machine learning demo.",
+      "submission_date": "2026-09-30",
+      "status": "accepted",
+      "session_id": 7,
+      "authors": [
+        {
+          "author_id": 13,
+          "author_position": 1,
+          "is_corresponding": true
+        }
+      ],
+      "keywords": [
+        "Databases",
+        "machine learning"
+      ],
+      "versions": [
+        {
+          "version_no": 1,
+          "file_location": "papers/demo/v1.pdf",
+          "uploaded_at": "2026-09-30T12:00:00+05:00",
+          "change_note": null
+        },
+        {
+          "version_no": 3,
+          "file_location": "papers/demo/v3.pdf",
+          "uploaded_at": "2026-11-20T12:00:00+05:00",
+          "change_note": "Updated evaluation"
+        }
+      ]
+    },
+    "status": 200,
+    "response": {
+      "paper_id": 13,
+      "track_id": 1,
+      "title": "Revised Demonstration Paper",
+      "abstract": "A machine learning demo.",
+      "submission_date": "2026-09-30",
+      "status": "accepted",
+      "session_id": 7,
+      "authors": [
+        {
+          "author_id": 13,
+          "author_position": 1,
+          "is_corresponding": true
+        }
+      ],
+      "keywords": [
+        "Databases",
+        "machine learning"
+      ],
+      "versions": [
+        {
+          "version_no": 3,
+          "file_location": "papers/demo/v3.pdf",
+          "uploaded_at": "2026-11-20T12:00:00+05:00",
+          "change_note": "Updated evaluation"
+        },
+        {
+          "version_no": 1,
+          "file_location": "papers/demo/v1.pdf",
+          "uploaded_at": "2026-09-30T12:00:00+05:00",
+          "change_note": null
+        }
+      ],
+      "current_version_no": 3
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reviews",
+    "request": {
+      "paper_id": 13,
+      "reviewer_id": 8,
+      "overall_score": 5,
+      "recommendation": "accept",
+      "comments_for_authors": "Useful demonstration.",
+      "confidential_comments": null,
+      "review_submission_date": "2026-11-20"
+    },
+    "status": 201,
+    "response": {
+      "review_id": 16,
+      "paper_id": 13,
+      "reviewer_id": 8,
+      "overall_score": 4,
+      "recommendation": "accept",
+      "comments_for_authors": "Useful demonstration.",
+      "confidential_comments": null,
+      "review_submission_date": "2026-11-20"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reviews/16",
+    "request": null,
+    "status": 200,
+    "response": {
+      "review_id": 16,
+      "paper_id": 13,
+      "reviewer_id": 8,
+      "overall_score": 4,
+      "recommendation": "accept",
+      "comments_for_authors": "Useful demonstration.",
+      "confidential_comments": null,
+      "review_submission_date": "2026-11-20"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/reviews/16",
+    "request": {
+      "paper_id": 13,
+      "reviewer_id": 8,
+      "overall_score": 5,
+      "recommendation": "accept",
+      "comments_for_authors": "Useful demonstration.",
+      "confidential_comments": null,
+      "review_submission_date": "2026-11-20"
+    },
+    "status": 200,
+    "response": {
+      "review_id": 16,
+      "paper_id": 13,
+      "reviewer_id": 8,
+      "overall_score": 5,
+      "recommendation": "accept",
+      "comments_for_authors": "Useful demonstration.",
+      "confidential_comments": null,
+      "review_submission_date": "2026-11-20"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reviews",
+    "request": {
+      "paper_id": 13,
+      "reviewer_id": 13,
+      "overall_score": 5,
+      "recommendation": "accept",
+      "comments_for_authors": "Useful demonstration.",
+      "confidential_comments": null,
+      "review_submission_date": "2026-11-20"
+    },
+    "status": 422,
+    "response": {
+      "detail": "Self-review rejected: the reviewer is an author of this paper."
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/papers/13",
+    "request": {
+      "track_id": 1,
+      "title": "Revised Demonstration Paper",
+      "abstract": "A machine learning demo.",
+      "submission_date": "2026-09-30",
+      "status": "rejected",
+      "session_id": 7,
+      "authors": [
+        {
+          "author_id": 13,
+          "author_position": 1,
+          "is_corresponding": true
+        }
+      ],
+      "keywords": [
+        "Databases",
+        "machine learning"
+      ],
+      "versions": [
+        {
+          "version_no": 1,
+          "file_location": "papers/demo/v1.pdf",
+          "uploaded_at": "2026-09-30T12:00:00+05:00",
+          "change_note": null
+        },
+        {
+          "version_no": 3,
+          "file_location": "papers/demo/v3.pdf",
+          "uploaded_at": "2026-11-20T12:00:00+05:00",
+          "change_note": "Updated evaluation"
+        }
+      ]
+    },
+    "status": 422,
+    "response": {
+      "detail": "A paper assigned to a session must be accepted."
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/papers/13",
+    "request": {
+      "track_id": 3,
+      "title": "Revised Demonstration Paper",
+      "abstract": "A machine learning demo.",
+      "submission_date": "2026-09-30",
+      "status": "accepted",
+      "session_id": 7,
+      "authors": [
+        {
+          "author_id": 13,
+          "author_position": 1,
+          "is_corresponding": true
+        }
+      ],
+      "keywords": [
+        "Databases",
+        "machine learning"
+      ],
+      "versions": [
+        {
+          "version_no": 1,
+          "file_location": "papers/demo/v1.pdf",
+          "uploaded_at": "2026-09-30T12:00:00+05:00",
+          "change_note": null
+        },
+        {
+          "version_no": 3,
+          "file_location": "papers/demo/v3.pdf",
+          "uploaded_at": "2026-11-20T12:00:00+05:00",
+          "change_note": "Updated evaluation"
+        }
+      ]
+    },
+    "status": 422,
+    "response": {
+      "detail": "The paper track and session must belong to the same conference."
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/sessions/7",
+    "request": {
+      "conference_id": 2,
+      "title": "Demonstration Session",
+      "session_date": "2026-12-15",
+      "start_time": "15:00:00",
+      "end_time": "16:00:00",
+      "room_label": "Updated demo room",
+      "chair_id": 7
+    },
+    "status": 422,
+    "response": {
+      "detail": "Session conference change would invalidate assigned papers."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reviews",
+    "request": {
+      "paper_id": 13,
+      "reviewer_id": 8,
+      "overall_score": 5,
+      "recommendation": "accept",
+      "comments_for_authors": "Useful demonstration.",
+      "confidential_comments": null,
+      "review_submission_date": "2026-11-20"
+    },
+    "status": 409,
+    "response": {
+      "detail": "A unique value or relationship already exists.",
+      "constraint": "review_paper_id_reviewer_id_key"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/papers/1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "paper_id": 1,
+      "track_id": 1,
+      "title": "Learning Query Plans",
+      "abstract": "Machine Learning improves query planning.",
+      "submission_date": "2026-09-20",
+      "status": "accepted",
+      "session_id": 1,
+      "authors": [
+        {
+          "author_id": 1,
+          "author_position": 1,
+          "is_corresponding": true
+        },
+        {
+          "author_id": 5,
+          "author_position": 2,
+          "is_corresponding": false
+        },
+        {
+          "author_id": 6,
+          "author_position": 3,
+          "is_corresponding": false
+        }
+      ],
+      "keywords": [
+        "machine learning",
+        "query optimization"
+      ],
+      "versions": [
+        {
+          "version_no": 3,
+          "file_location": "papers/1/v3.pdf",
+          "uploaded_at": "2026-09-29T12:00:00+05:00",
+          "change_note": "Revised experiments, gap allowed"
+        },
+        {
+          "version_no": 1,
+          "file_location": "papers/1/v1.pdf",
+          "uploaded_at": "2026-09-20T00:00:00+05:00",
+          "change_note": "Initial submission"
+        }
+      ],
+      "current_version_no": 3
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/papers/1",
+    "request": {
+      "track_id": 1,
+      "title": "Learning Query Plans",
+      "abstract": "Machine Learning improves query planning.",
+      "submission_date": "2026-09-20",
+      "status": "accepted",
+      "session_id": 1,
+      "authors": [
+        {
+          "author_id": 1,
+          "author_position": 1,
+          "is_corresponding": true
+        },
+        {
+          "author_id": 5,
+          "author_position": 2,
+          "is_corresponding": false
+        },
+        {
+          "author_id": 6,
+          "author_position": 3,
+          "is_corresponding": false
+        }
+      ],
+      "keywords": [
+        "machine learning",
+        "query optimization"
+      ],
+      "versions": [
+        {
+          "version_no": 3,
+          "file_location": "papers/1/v3.pdf",
+          "uploaded_at": "2026-09-29T12:00:00+05:00",
+          "change_note": "Revised experiments, gap allowed"
+        },
+        {
+          "version_no": 1,
+          "file_location": "papers/1/v1.pdf",
+          "uploaded_at": "2026-09-20T00:00:00+05:00",
+          "change_note": "Initial submission"
+        }
+      ]
+    },
+    "status": 422,
+    "response": {
+      "detail": "Changing authors would create a self-review."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/schedule",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "paper_id": 1,
+        "title": "Learning Query Plans",
+        "conference_id": 1,
+        "acronym": "CADC26",
+        "track_name": "Data Management",
+        "session_id": 1,
+        "session_title": "Database Systems",
+        "session_date": "2026-12-10",
+        "start_time": "09:00:00",
+        "end_time": "10:30:00",
+        "room_label": "A101",
+        "chair_full_name": "Mira Chen",
+        "corresponding_author_full_name": "Arman Armanov",
+        "corresponding_author_email": "arman.armanov@example.com"
+      },
+      {
+        "paper_id": 13,
+        "title": "Revised Demonstration Paper",
+        "conference_id": 1,
+        "acronym": "CADC26",
+        "track_name": "Data Management",
+        "session_id": 7,
+        "session_title": "Demonstration Session",
+        "session_date": "2026-12-10",
+        "start_time": "15:00:00",
+        "end_time": "16:00:00",
+        "room_label": "Updated demo room",
+        "chair_full_name": "Mira Chen",
+        "corresponding_author_full_name": "Demo Presenter",
+        "corresponding_author_email": "demo.presenter@example.com"
+      },
+      {
+        "paper_id": 12,
+        "title": "Interpretable Predictions",
+        "conference_id": 1,
+        "acronym": "CADC26",
+        "track_name": "Intelligent Data",
+        "session_id": 2,
+        "session_title": "Learning and Data",
+        "session_date": "2026-12-11",
+        "start_time": "11:00:00",
+        "end_time": "12:30:00",
+        "room_label": "A102",
+        "chair_full_name": "Sara Kim",
+        "corresponding_author_full_name": "Sara Kim",
+        "corresponding_author_email": "sara.kim@example.com"
+      },
+      {
+        "paper_id": 7,
+        "title": "Distributed Checkpoints",
+        "conference_id": 2,
+        "acronym": "ACS26",
+        "track_name": "Computing Systems",
+        "session_id": 3,
+        "session_title": "Scalable Systems",
+        "session_date": "2026-12-15",
+        "start_time": "09:00:00",
+        "end_time": "10:30:00",
+        "room_label": "B201",
+        "chair_full_name": "Timur Lee",
+        "corresponding_author_full_name": "Timur Lee",
+        "corresponding_author_email": "timur.lee@example.com"
+      }
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/reviews/16",
+    "request": null,
+    "status": 200,
+    "response": {
+      "deleted_id": 16
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reviews/16",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "review 16 does not exist."
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/papers/13",
+    "request": null,
+    "status": 200,
+    "response": {
+      "deleted_id": 13
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/papers/13",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "paper 13 does not exist."
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/sessions/7",
+    "request": null,
+    "status": 200,
+    "response": {
+      "deleted_id": 7
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/7",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "conference_session 7 does not exist."
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/users/13",
+    "request": null,
+    "status": 200,
+    "response": {
+      "deleted_id": 13
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/users/13",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "app_user 13 does not exist."
+    }
+  }
+]
